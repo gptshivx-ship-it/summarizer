@@ -1,0 +1,18 @@
+@import "tailwindcss";
+:root { --bg:#09090b; --fg:#fafafa; --accent:#14b8a6; --accent-light:#2dd4bf; --card:#18181b; --border:#27272a; --muted:#a1a1aa; }
+body { background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,sans-serif; }
+.gradient-text { background:linear-gradient(135deg,#2dd4bf,#06b6d4,#2dd4bf); background-size:200% 200%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:gradient 3s ease infinite; }
+@keyframes gradient { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+.card { background:var(--card); border:1px solid var(--border); border-radius:12px; }
+.btn-primary { background:linear-gradient(135deg,#0d9488,#0891b2); color:white; padding:12px 28px; border-radius:8px; font-weight:600; border:none; cursor:pointer; transition:all .2s; }
+.btn-primary:hover { opacity:.9; transform:translateY(-1px); }
+.btn-primary:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+textarea,select,input { background:var(--bg); border:1px solid var(--border); color:var(--fg); border-radius:8px; padding:10px 14px; width:100%; outline:none; transition:border-color .2s; }
+textarea:focus,input:focus { border-color:var(--accent-light); }
+.result-card { background:linear-gradient(135deg,rgba(20,184,166,.06),rgba(6,182,212,.06)); border:1px solid rgba(45,212,191,.2); border-radius:12px; padding:20px; position:relative; }
+.copy-btn { position:absolute; top:10px; right:10px; background:var(--accent); color:white; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:13px; }
+.copy-btn:hover { background:var(--accent-light); }
+.loading-dots::after { content:''; animation:dots 1.5s steps(4,end) infinite; }
+@keyframes dots { 0%{content:''} 25%{content:'.'} 50%{content:'..'} 75%{content:'...'} }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.fade-in { animation:fadeIn .5s ease; }
